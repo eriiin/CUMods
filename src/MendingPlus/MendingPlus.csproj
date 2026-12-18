@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>CU.MendingPlus</AssemblyName>
+    <RootNamespace>YuCU.MendingPlus</RootNamespace>
+  </PropertyGroup>
+</Project>

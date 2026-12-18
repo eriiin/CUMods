@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>CU.GearVisibility</AssemblyName>
+    <RootNamespace>YuCU.GearVisibility</RootNamespace>
+  </PropertyGroup>
+</Project>

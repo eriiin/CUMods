@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>CU.BagWeight</AssemblyName>
+    <RootNamespace>YuCU.BagWeight</RootNamespace>
+  </PropertyGroup>
+</Project>

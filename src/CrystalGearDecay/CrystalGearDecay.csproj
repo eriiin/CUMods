@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>CU.CrystalGearDecay</AssemblyName>
+    <RootNamespace>YuCU.CrystalGearDecay</RootNamespace>
+  </PropertyGroup>
+</Project>

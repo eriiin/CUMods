@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>CU.SlotTweaks</AssemblyName>
+    <RootNamespace>YuCU.SlotTweaks</RootNamespace>
+  </PropertyGroup>
+</Project>
