@@ -28,6 +28,7 @@ namespace YuCU.BagWeight
         internal static ConfigEntry<float> MaterialPouchCapMult;
         internal static ConfigEntry<float> TraumaRigMult;
         internal static ConfigEntry<float> BandolierMult;
+        internal static ConfigEntry<float> MedkitMult;
         internal static ConfigEntry<string> ExcludeWords;
         internal static ConfigEntry<float> TailWeightMult;
         internal static ConfigEntry<float> GravBagWeightMult;
@@ -50,14 +51,16 @@ namespace YuCU.BagWeight
         private void Awake()
         {
             Log = Logger;
-            BagMult = Config.Bind("Encumbrance", "BagEncumbranceMult", 0.1f,
-                "Fraction of stored weight still felt for bags/pouches/belts. 0.1 = 90% reduction. Only ever lowers, never raises. / 包内物品仍计入的重量比例，0.1 即减免 90%");
-            MaterialPouchMult = Config.Bind("Encumbrance", "MaterialPouchEncumbranceMultiplier", 0.02f,
-                "Same, for material pouches (vanilla, upgraded, tail). 0.02 = 98% reduction. / 材料袋类，0.02 即减免 98%");
-            TraumaRigMult = Config.Bind("Encumbrance", "TraumaRigEncumbranceMult", 0.05f,
-                "Same, for the trauma rig and its upgraded version. 0.05 = 95% reduction. / 战术胸挂及升级版，0.05 即减免 95%");
-            BandolierMult = Config.Bind("Encumbrance", "BandolierEncumbranceMult", 0.01f,
-                "Weight multiplier for the bandolier's contents (0.01 = 99% lighter). / 子弹带内物品重量倍率");
+            BagMult = Config.Bind("Encumbrance", "BagEncumbranceMult", 1f,
+                "Fraction of stored weight still felt for bags/pouches/belts. 1 = vanilla, 0.1 = 90% reduction. Only ever lowers, never raises. / 包内物品仍计入的重量比例，1 为原版，0.1 即减免 90%");
+            MaterialPouchMult = Config.Bind("Encumbrance", "MaterialPouchEncumbranceMultiplier", 1f,
+                "Same, for material pouches (vanilla, upgraded, tail). 1 = vanilla, 0.02 = 98% reduction. / 材料袋类，1 为原版，0.02 即减免 98%");
+            TraumaRigMult = Config.Bind("Encumbrance", "TraumaRigEncumbranceMult", 1f,
+                "Same, for the trauma rig and its upgraded version. 1 = vanilla, 0.05 = 95% reduction. / 战术胸挂及升级版，1 为原版，0.05 即减免 95%");
+            BandolierMult = Config.Bind("Encumbrance", "BandolierEncumbranceMult", 1f,
+                "Same, for the bandolier's contents. 1 = vanilla, 0.01 = 99% reduction. / 子弹带类，1 为原版，0.01 即减免 99%");
+            MedkitMult = Config.Bind("Encumbrance", "MedkitEncumbranceMult", 1f,
+                "Same, for medkits (vanilla, tail, advanced tail). 1 = vanilla, 0.02 = 98% reduction. / 医疗箱类（原版、尾巴、高级尾巴），1 为原版，0.02 即减免 98%");
             MaterialPouchCapMult = Config.Bind("Encumbrance", "MaterialPouchCapacityMult", 1.8f,
                 "Capacity multiplier for every material pouch (vanilla, upgraded, tail, advanced tail). / 所有材料袋的容量倍率");
             ExcludeWords = Config.Bind("Encumbrance", "ExcludeKeywords", "medkit,foodbox,box,crate,case,chest,locker,cabinet",
@@ -100,6 +103,7 @@ namespace YuCU.BagWeight
         internal static float TargetMult(Item item)
         {
             if (item == null || string.IsNullOrEmpty(item.id)) return -1f;
+            if (item.id.IndexOf("medkit", StringComparison.OrdinalIgnoreCase) >= 0) return Mathf.Clamp01(MedkitMult.Value);
             if (IsExcluded(item.id)) return -1f;
             if (IsGravBag(item.id)) return -1f; // gravity bags: battery only
             if (item.id.IndexOf("materialpouch", StringComparison.OrdinalIgnoreCase) >= 0) return Mathf.Clamp01(MaterialPouchMult.Value);
